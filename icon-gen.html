@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin:0; background:transparent; }
+  canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="128" height="128"></canvas>
+<script>
+const { ipcRenderer } = require('electron');
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const s = 128;
+
+// clear
+ctx.clearRect(0, 0, s, s);
+
+// tomato body shadow
+ctx.fillStyle = 'rgba(180,40,40,0.12)';
+ctx.beginPath();
+ctx.ellipse(s/2, s/2+3, 54, 50, 0, 0, Math.PI*2);
+ctx.fill();
+
+// tomato body gradient
+const grad = ctx.createRadialGradient(s/2-15, s/2-18, 5, s/2, s/2, 52);
+grad.addColorStop(0, '#ff8a80');
+grad.addColorStop(0.7, '#ff5e5e');
+grad.addColorStop(1, '#e53935');
+ctx.fillStyle = grad;
+ctx.beginPath();
+ctx.ellipse(s/2, s/2, 54, 50, 0, 0, Math.PI*2);
+ctx.fill();
+
+// tomato body outline
+ctx.strokeStyle = '#d32f2f';
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.ellipse(s/2, s/2, 54, 50, 0, 0, Math.PI*2);
+ctx.stroke();
+
+// highlight
+ctx.fillStyle = 'rgba(255,255,255,0.25)';
+ctx.beginPath();
+ctx.ellipse(s/2-16, s/2-20, 15, 11, -0.3, 0, Math.PI*2);
+ctx.fill();
+
+// leaf right
+ctx.fillStyle = '#66bb6a';
+ctx.beginPath();
+ctx.moveTo(s/2, s/2-46);
+ctx.quadraticCurveTo(s/2+22, s/2-50, s/2+14, s/2-33);
+ctx.quadraticCurveTo(s/2+6, s/2-40, s/2, s/2-46);
+ctx.fill();
+ctx.strokeStyle = '#43a047';
+ctx.lineWidth = 1.5;
+ctx.stroke();
+
+// leaf left
+ctx.fillStyle = '#81c784';
+ctx.beginPath();
+ctx.moveTo(s/2, s/2-46);
+ctx.quadraticCurveTo(s/2-18, s/2-53, s/2-10, s/2-35);
+ctx.quadraticCurveTo(s/2-2, s/2-42, s/2, s/2-46);
+ctx.fill();
+ctx.strokeStyle = '#66bb6a';
+ctx.lineWidth = 1.5;
+ctx.stroke();
+
+// clock face
+ctx.fillStyle = '#fff';
+ctx.beginPath();
+ctx.arc(s/2, s/2+2, 26, 0, Math.PI*2);
+ctx.fill();
+ctx.strokeStyle = '#ef9a9a';
+ctx.lineWidth = 2;
+ctx.stroke();
+
+// clock ticks
+ctx.strokeStyle = '#ff5e5e';
+ctx.lineCap = 'round';
+for (let i = 0; i < 12; i++) {
+  const angle = (i * 30 - 90) * Math.PI / 180;
+  const inner = i % 3 === 0 ? 18 : 20;
+  const outer = 23;
+  ctx.lineWidth = i % 3 === 0 ? 2.5 : 1.5;
+  ctx.beginPath();
+  ctx.moveTo(s/2 + inner*Math.cos(angle), s/2+2 + inner*Math.sin(angle));
+  ctx.lineTo(s/2 + outer*Math.cos(angle), s/2+2 + outer*Math.sin(angle));
+  ctx.stroke();
+}
+
+// hour hand (pointing roughly to 12)
+ctx.strokeStyle = '#e53935';
+ctx.lineWidth = 3;
+ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.moveTo(s/2, s/2+2);
+ctx.lineTo(s/2, s/2+2-14);
+ctx.stroke();
+
+// minute hand (pointing roughly to 2)
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.moveTo(s/2, s/2+2);
+ctx.lineTo(s/2+16, s/2+2);
+ctx.stroke();
+
+// center dot
+ctx.fillStyle = '#e53935';
+ctx.beginPath();
+ctx.arc(s/2, s/2+2, 4, 0, Math.PI*2);
+ctx.fill();
+
+// cute eyes
+ctx.fillStyle = '#4e342e';
+ctx.beginPath();
+ctx.arc(s/2-8, s/2-2, 2.8, 0, Math.PI*2);
+ctx.fill();
+ctx.beginPath();
+ctx.arc(s/2+8, s/2-2, 2.8, 0, Math.PI*2);
+ctx.fill();
+
+// eye highlights
+ctx.fillStyle = '#fff';
+ctx.beginPath();
+ctx.arc(s/2-7, s/2-3, 1, 0, Math.PI*2);
+ctx.fill();
+ctx.beginPath();
+ctx.arc(s/2+9, s/2-3, 1, 0, Math.PI*2);
+ctx.fill();
+
+// blush
+ctx.fillStyle = 'rgba(255,138,128,0.45)';
+ctx.beginPath();
+ctx.ellipse(s/2-14, s/2+3, 6, 3.5, 0, 0, Math.PI*2);
+ctx.fill();
+ctx.beginPath();
+ctx.ellipse(s/2+14, s/2+3, 6, 3.5, 0, 0, Math.PI*2);
+ctx.fill();
+
+// smile
+ctx.strokeStyle = '#4e342e';
+ctx.lineWidth = 1.5;
+ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.arc(s/2, s/2+2, 5, 0.15, Math.PI-0.15);
+ctx.stroke();
+
+// signal main process
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    ipcRenderer.send('icon-ready');
+  });
+});
+</script>
+</body>
+</html>

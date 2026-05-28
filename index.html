@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="title">
+      <svg class="logo-svg" viewBox="0 0 48 48" width="36" height="36">
+        <!-- tomato body -->
+        <ellipse cx="24" cy="28" rx="20" ry="18" fill="#ff5e5e"/>
+        <!-- highlight -->
+        <ellipse cx="18" cy="23" rx="6" ry="5" fill="#ff8a80" opacity="0.5"/>
+        <!-- clock face -->
+        <circle cx="24" cy="28" r="10" fill="#fff" opacity="0.9"/>
+        <!-- clock ticks -->
+        <line x1="24" y1="19" x2="24" y2="21" stroke="#ff5e5e" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="24" y1="35" x2="24" y2="37" stroke="#ff5e5e" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="15" y1="28" x2="17" y2="28" stroke="#ff5e5e" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="31" y1="28" x2="33" y2="28" stroke="#ff5e5e" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- clock hands -->
+        <line x1="24" y1="28" x2="24" y2="23" stroke="#ff5e5e" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="28" x2="28" y2="28" stroke="#ff5e5e" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="28" r="1.5" fill="#ff5e5e"/>
+        <!-- leaf -->
+        <path d="M24 10 Q30 8 28 14" fill="#66bb6a" stroke="none"/>
+        <path d="M24 10 Q20 6 22 13" fill="#81c784" stroke="none"/>
+      </svg>
+      <span>番茄钟</span>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="work">工作</button>
+      <button class="mode-btn" data-mode="shortBreak">短休</button>
+      <button class="mode-btn" data-mode="longBreak">长休</button>
+    </div>
+
+    <div class="timer-ring">
+      <svg viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="90"/>
+        <circle class="ring-progress" cx="100" cy="100" r="90"/>
+      </svg>
+      <div class="timer-text">
+        <span class="time" id="timer">25:00</span>
+        <span class="timer-label" id="timerLabel">专注</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="btnStart">开始</button>
+      <button class="btn btn-pause" id="btnPause" style="display:none">暂停</button>
+      <button class="btn btn-reset" id="btnReset">重置</button>
+    </div>
+
+    <div class="controls" style="margin-top:4px">
+      <button class="btn btn-sticky" id="btnSticky">📝 今日任务</button>
+    </div>
+
+    <div class="stats">
+      <span>今日完成: <strong id="todayCount">0</strong> 个番茄</span>
+      <span class="divider">|</span>
+      <span>本轮: <strong id="sessionCount">0</strong> / 4</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

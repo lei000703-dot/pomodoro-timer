@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日任务</title>
+  <link rel="stylesheet" href="sticky.css">
+</head>
+<body>
+  <div class="sticky-note">
+    <div class="sticky-header">
+      <span class="sticky-pin">📌</span>
+      <span class="sticky-title">今日任务清单</span>
+      <span class="sticky-date" id="stickyDate"></span>
+    </div>
+    <div class="task-list" id="taskList"></div>
+    <div class="add-task-bar">
+      <button class="add-task-btn" id="btnAddTask" title="添加新任务">＋ 添加任务</button>
+    </div>
+    <div class="sticky-footer">
+      <span class="task-stats" id="taskStats"></span>
+      <span class="auto-save-hint">自动保存</span>
+    </div>
+  </div>
+  <script src="sticky.js"></script>
+</body>
+</html>

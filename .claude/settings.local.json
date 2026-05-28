@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Remove-Item *)",
+      "PowerShell($env:Path = \"C:\\\\Program Files\\\\nodejs;\" + $env:Path; Start-Process -FilePath \".\\\\node_modules\\\\.bin\\\\electron.cmd\" -ArgumentList \".\", \"--no-sandbox\" -NoNewWindow -PassThru; Start-Sleep -Seconds 3; Write-Output \"App started\")",
+      "PowerShell(& \"C:\\\\Program Files\\\\nodejs\\\\node.exe\" \"node_modules\\\\electron\\\\cli.js\" \".\" \"--no-sandbox\" 2>&1 | Select-Object -First 10)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(& \"C:\\\\Program Files\\\\nodejs\\\\npm.cmd\" start)",
+      "PowerShell($env:Path = \"C:\\\\Program Files\\\\nodejs;\" + $env:Path; & \"C:\\\\Program Files\\\\nodejs\\\\npm.cmd\" start)",
+      "PowerShell($env:Path = \"C:\\\\Program Files\\\\nodejs;\" + $env:Path; node -e \"console.log\\(require\\('electron'\\)\\)\" 2>&1; Get-ChildItem \"node_modules\\\\electron\\\\dist\" -ErrorAction SilentlyContinue | Select-Object Name; type \"node_modules\\\\electron\\\\path.txt\" -ErrorAction SilentlyContinue)",
+      "PowerShell($env:Path = \"C:\\\\Program Files\\\\nodejs;\" + $env:Path; if \\(Test-Path node_modules\\\\electron\\\\dist\\\\path.txt\\) { type node_modules\\\\electron\\\\dist\\\\path.txt } else { echo \"path.txt not found\" }; echo \"---\"; node -e \"try{console.log\\('electron path:', require\\('electron'\\)\\)}catch\\(e\\){console.log\\(e.message\\)}\" 2>&1)",
+      "PowerShell(Join-Path *)",
+      "PowerShell(npm run *)",
+      "PowerShell($bytes = [System.IO.File]::ReadAllBytes\\(\"$PWD\\\\icon.png\"\\); echo \"Byte count: $\\($bytes.Length\\)\"; $hex = \\($bytes[0..7] | ForEach-Object { $_.ToString\\('X2'\\) }\\) -join ' '; echo \"Header: $hex\"; $pngMagic = [System.Text.Encoding]::ASCII.GetString\\($bytes[1..3]\\); echo \"Magic: $pngMagic\"; $w = [System.BitConverter]::ToInt32\\($bytes[16..19], 0\\); $h = [System.BitConverter]::ToInt32\\($bytes[20..23], 0\\); echo \"Dimensions: ${w}x${h}\")",
+      "PowerShell($bytes = [System.IO.File]::ReadAllBytes\\(\"$PWD\\\\icon.png\"\\); $w = [Array]::Reverse\\($bytes[16..19]\\); $wBytes = $bytes[16..19]; [Array]::Reverse\\($wBytes\\); $width = [System.BitConverter]::ToInt32\\($wBytes, 0\\); $hBytes = $bytes[20..23]; [Array]::Reverse\\($hBytes\\); $height = [System.BitConverter]::ToInt32\\($hBytes, 0\\); echo \"${width}x${height}\")",
+      "PowerShell(gh auth *)",
+      "PowerShell(gh repo *)",
+      "PowerShell(git status *)"
+    ]
+  }
+}
